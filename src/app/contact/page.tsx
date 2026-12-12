@@ -27,6 +27,10 @@ export default function ContactPage() {
   const directGmail = buildGmailComposeUrl({
     subject: "HIKON Television Inquiry",
   });
+  const gulistanMapLocation =
+    siteConfig.contact.locations.find(
+      (loc) => loc.id === "bangabandhu-avenue"
+    ) || siteConfig.contact.locations[0];
   return (
     <div className="bg-white">
       <div className="border-b border-neutral-200/80 bg-[#F5F5F5]/50">
@@ -140,7 +144,14 @@ export default function ContactPage() {
                       Shop Address
                     </dt>
                     <dd className="mt-0.5 text-sm font-medium leading-relaxed text-[#202124]">
-                      {siteConfig.contact.address}
+                      <a
+                        href={siteConfig.contact.googleMapsLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="transition hover:text-[#E3182B]"
+                      >
+                        {siteConfig.contact.address}
+                      </a>
                     </dd>
                     <a
                       href={siteConfig.contact.googleMapsLink}
@@ -148,7 +159,7 @@ export default function ContactPage() {
                       rel="noopener noreferrer"
                       className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#E3182B] hover:underline"
                     >
-                      Open in Google Maps
+                      Open Udayan Market in Google Maps
                       <ExternalLink className="h-3.5 w-3.5" />
                     </a>
                   </div>
@@ -170,31 +181,31 @@ export default function ContactPage() {
           </div>
         </div>
 
-        {/* Google Maps Integration */}
+        {/* Google Maps Integration (Udayan Market, Gulistan) */}
         <section className="mt-12 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-2xs">
           <div className="flex flex-col justify-between gap-3 border-b border-neutral-200 bg-[#F5F5F5]/70 px-5 py-4 sm:flex-row sm:items-center sm:px-6">
-            <div>
+            <div className="min-w-0">
               <p className="text-xs font-semibold uppercase tracking-wider text-[#E3182B]">
-                Showroom Location
+                {gulistanMapLocation.label}
               </p>
               <p className="mt-0.5 text-sm font-semibold text-[#202124]">
-                {siteConfig.contact.address}
+                {gulistanMapLocation.address}
               </p>
             </div>
             <a
-              href={siteConfig.contact.googleMapsLink}
+              href={gulistanMapLocation.googleMapsLink}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-2 rounded-lg bg-[#E3182B] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#C61324]"
             >
-              Get Directions on Google Maps
+              Open in Google Maps
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </div>
 
           <iframe
-            title="HIKON Shop Location - Udayan Market, Dhaka-1000"
-            src={siteConfig.contact.googleMapsEmbedUrl}
+            title="HIKON Shop Location - Udayan Market, Gulistan, Dhaka-1000"
+            src={gulistanMapLocation.googleMapsEmbedUrl}
             className="h-80 w-full border-0 sm:h-96"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"

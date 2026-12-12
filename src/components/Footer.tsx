@@ -178,17 +178,19 @@ export function Footer() {
                   {siteConfig.contact.email}
                 </a>
               </li>
-              <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-neutral-500" />
-                <a
-                  href={siteConfig.contact.googleMapsLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="leading-relaxed text-neutral-700 transition hover:text-[#E3182B]"
-                >
-                  {siteConfig.contact.address}
-                </a>
-              </li>
+              {siteConfig.contact.locations.map((loc) => (
+                <li key={loc.id} className="flex items-start gap-2.5">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-neutral-500" />
+                  <a
+                    href={loc.googleMapsLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="leading-relaxed text-neutral-700 transition hover:text-[#E3182B]"
+                  >
+                    {loc.address}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>

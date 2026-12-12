@@ -2,6 +2,30 @@
  * Centralized business & integration configuration for HIKON.
  */
 
+export interface ShowroomLocation {
+  id: string;
+  label: string;
+  address: string;
+  googleMapsLink: string;
+  googleMapsEmbedUrl: string;
+}
+
+const UDAYAN_MARKET_MAP_QUERY =
+  "উদয়ন মার্কেট, 35, 36 শাহীদ আবরার ফাহাদ এভানিউ, ঢাকা 1000";
+
+const PRIMARY_LOCATION: ShowroomLocation = {
+  id: "udayan-market-gulistan",
+  label: "Udayan Market, Gulistan",
+  address:
+    "35 Bangabandhu Avenue, Shop # 78, Udayan Market (Opposite of GPO), Gulistan, Dhaka-1000",
+  googleMapsLink: `https://www.google.com/maps/place/${encodeURIComponent(
+    UDAYAN_MARKET_MAP_QUERY
+  )}/@23.7270873,90.4113858,18z/data=!4m5!3m4!1s0x3755b947d81375b3:0x9d0856399d1c8465!8m2!3d23.7270873!4d90.4113858`,
+  googleMapsEmbedUrl: `https://maps.google.com/maps?q=${encodeURIComponent(
+    UDAYAN_MARKET_MAP_QUERY
+  )}&ll=23.7270873,90.4113858&z=17&output=embed`,
+};
+
 export const siteConfig = {
   brandName: "HIKON",
   legalName: "HIKON Electronics",
@@ -28,17 +52,11 @@ export const siteConfig = {
     email:
       process.env.NEXT_PUBLIC_HIKON_EMAIL?.trim() || "mdanwarh629@gmail.com",
     emailPlaceholder: "mdanwarh629@gmail.com",
-    address:
-      process.env.NEXT_PUBLIC_HIKON_ADDRESS?.trim() ||
-      "35 Bangabandhu Avenue, Shop # 78, Udayan Market (Opposite of GPO), Dhaka-1000",
-    addressPlaceholder:
-      "35 Bangabandhu Avenue, Shop # 78, Udayan Market (Opposite of GPO), Dhaka-1000",
-    googleMapsLink:
-      process.env.NEXT_PUBLIC_HIKON_MAPS_LINK?.trim() ||
-      "https://share.google/A5JDTuGkkKQQwN1QU",
-    googleMapsEmbedUrl:
-      process.env.NEXT_PUBLIC_HIKON_MAPS_EMBED_URL?.trim() ||
-      "https://maps.google.com/maps?q=35%20Bangabandhu%20Avenue,%20Udayan%20Market,%20Dhaka-1000&t=&z=16&ie=UTF8&iwloc=&output=embed",
+    address: PRIMARY_LOCATION.address,
+    addressPlaceholder: PRIMARY_LOCATION.address,
+    googleMapsLink: PRIMARY_LOCATION.googleMapsLink,
+    googleMapsEmbedUrl: PRIMARY_LOCATION.googleMapsEmbedUrl,
+    locations: [PRIMARY_LOCATION],
   },
   social: {
     facebookUrl: process.env.NEXT_PUBLIC_HIKON_FACEBOOK_URL?.trim() || "",
