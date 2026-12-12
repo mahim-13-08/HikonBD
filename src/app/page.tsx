@@ -74,7 +74,7 @@ export default function HomePage() {
           className="animate-subtle-glow pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-[#E3182B]/[0.04] blur-3xl"
         />
 
-        <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-20">
+        <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 py-8 sm:gap-10 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-20">
           <div className="lg:col-span-5">
             <div
               style={{ animationDelay: "40ms" }}
@@ -89,14 +89,14 @@ export default function HomePage() {
 
             <h1
               style={{ animationDelay: "120ms" }}
-              className="animate-hero-up mt-6 text-4xl font-bold tracking-tight text-[#202124] sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]"
+              className="animate-hero-up mt-5 text-3xl font-bold tracking-tight text-[#202124] sm:mt-6 sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]"
             >
               Experience Entertainment. Redefined.
             </h1>
 
             <p
               style={{ animationDelay: "200ms" }}
-              className="animate-hero-up mt-5 max-w-lg text-base leading-relaxed text-neutral-600 sm:text-lg"
+              className="animate-hero-up mt-4 max-w-lg text-sm leading-relaxed text-neutral-600 sm:mt-5 sm:text-lg"
             >
               Discover HIKON Smart LED TVs, designed to bring exceptional
               entertainment and modern technology into your home.
@@ -105,11 +105,11 @@ export default function HomePage() {
             {/* Primary All TVs Button in First Section */}
             <div
               style={{ animationDelay: "280ms" }}
-              className="animate-hero-up mt-8 flex flex-wrap items-center gap-3.5"
+              className="animate-hero-up mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5"
             >
               <Link
                 href="/tvs"
-                className="group inline-flex items-center gap-2.5 rounded-lg bg-[#E3182B] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-[#C61324] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E3182B]"
+                className="group inline-flex min-h-[46px] w-full items-center justify-center gap-2.5 rounded-lg bg-[#E3182B] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-[#C61324] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E3182B] sm:w-auto"
               >
                 <Tv className="h-4 w-4" />
                 Explore All TVs
@@ -117,7 +117,7 @@ export default function HomePage() {
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-lg border border-neutral-300 bg-white px-6 py-3.5 text-sm font-semibold text-[#202124] transition duration-200 hover:-translate-y-0.5 hover:border-neutral-400 hover:bg-[#F5F5F5]"
+                className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg border border-neutral-300 bg-white px-6 py-3.5 text-sm font-semibold text-[#202124] transition duration-200 hover:-translate-y-0.5 hover:border-neutral-400 hover:bg-[#F5F5F5] sm:w-auto"
               >
                 Contact Us
               </Link>
@@ -148,14 +148,14 @@ export default function HomePage() {
               />
             </div>
 
-            {/* Subtle Floating Badge */}
-            <div className="animate-float-slow pointer-events-none absolute -bottom-4 left-4 hidden rounded-xl border border-neutral-200/90 bg-white/95 px-4 py-2.5 shadow-md backdrop-blur-xs sm:block">
-              <p className="text-[10px] font-semibold uppercase tracking-widest text-[#E3182B]">
+            {/* Floating Badge */}
+            <div className="animate-float-slow pointer-events-none mt-3 inline-flex items-center gap-2 rounded-xl border border-neutral-200/90 bg-white/95 px-3.5 py-2 shadow-sm backdrop-blur-xs sm:absolute sm:-bottom-4 sm:left-4 sm:mt-0 sm:px-4 sm:py-2.5 sm:shadow-md">
+              <span className="text-[10px] font-semibold uppercase tracking-widest text-[#E3182B]">
                 HIKON Lineup
-              </p>
-              <p className="text-xs font-semibold text-[#202124]">
+              </span>
+              <span className="text-xs font-semibold text-[#202124]">
                 24&quot; · 32&quot; · 43&quot; Smart LED TVs
-              </p>
+              </span>
             </div>
           </div>
         </div>

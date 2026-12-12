@@ -80,7 +80,7 @@ export default function ProductDetailPage({
 }) {
   return (
     <div className="bg-white">
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-8 pb-24 sm:px-6 sm:py-14 md:pb-14 lg:px-8">
         <Suspense
           fallback={
             <div className="rounded-2xl border border-neutral-200 bg-[#F5F5F5] p-12 text-center text-sm text-neutral-500">

@@ -127,7 +127,7 @@ function ContactFormInner({ initialModel }: { initialModel: string }) {
               if (errors.name) setErrors((p) => ({ ...p, name: "" }));
             }}
             placeholder="Full name"
-            className="w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-[#202124] placeholder:text-neutral-400 outline-none transition focus:border-[#E3182B] focus:ring-2 focus:ring-[#E3182B]/15"
+            className="w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-base text-[#202124] placeholder:text-neutral-400 outline-none transition focus:border-[#E3182B] focus:ring-2 focus:ring-[#E3182B]/15 sm:text-sm"
           />
           {errors.name && (
             <p className="mt-1 text-xs text-[#E3182B]">{errors.name}</p>
@@ -150,7 +150,7 @@ function ContactFormInner({ initialModel }: { initialModel: string }) {
               if (errors.contact) setErrors((p) => ({ ...p, contact: "" }));
             }}
             placeholder="01XXX-XXXXXX or email"
-            className="w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-[#202124] placeholder:text-neutral-400 outline-none transition focus:border-[#E3182B] focus:ring-2 focus:ring-[#E3182B]/15"
+            className="w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-base text-[#202124] placeholder:text-neutral-400 outline-none transition focus:border-[#E3182B] focus:ring-2 focus:ring-[#E3182B]/15 sm:text-sm"
           />
           {errors.contact && (
             <p className="mt-1 text-xs text-[#E3182B]">{errors.contact}</p>
@@ -170,7 +170,7 @@ function ContactFormInner({ initialModel }: { initialModel: string }) {
           id="contact-model"
           value={interestedModel}
           onChange={(e) => setInterestedModel(e.target.value)}
-          className="w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-[#202124] outline-none transition focus:border-[#E3182B] focus:ring-2 focus:ring-[#E3182B]/15"
+          className="w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-base text-[#202124] outline-none transition focus:border-[#E3182B] focus:ring-2 focus:ring-[#E3182B]/15 sm:text-sm"
         >
           <option value="">General Inquiry</option>
           {TV_PRODUCTS.map((tv) => (
@@ -197,7 +197,7 @@ function ContactFormInner({ initialModel }: { initialModel: string }) {
             if (errors.message) setErrors((p) => ({ ...p, message: "" }));
           }}
           placeholder="Ask about availability, model details, or delivery..."
-          className="w-full resize-none rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-[#202124] placeholder:text-neutral-400 outline-none transition focus:border-[#E3182B] focus:ring-2 focus:ring-[#E3182B]/15"
+          className="w-full resize-none rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-base text-[#202124] placeholder:text-neutral-400 outline-none transition focus:border-[#E3182B] focus:ring-2 focus:ring-[#E3182B]/15 sm:text-sm"
         />
         {errors.message && (
           <p className="mt-1 text-xs text-[#E3182B]">{errors.message}</p>

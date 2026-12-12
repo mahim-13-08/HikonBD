@@ -28,11 +28,17 @@ export const siteConfig = {
     email:
       process.env.NEXT_PUBLIC_HIKON_EMAIL?.trim() || "mdanwarh629@gmail.com",
     emailPlaceholder: "mdanwarh629@gmail.com",
-    address: process.env.NEXT_PUBLIC_HIKON_ADDRESS?.trim() || "",
-    addressPlaceholder: "Showroom & office address in Bangladesh to be updated",
-    businessHoursPlaceholder: "Customer support hours to be confirmed",
+    address:
+      process.env.NEXT_PUBLIC_HIKON_ADDRESS?.trim() ||
+      "35 Bangabandhu Avenue, Shop # 78, Udayan Market (Opposite of GPO), Dhaka-1000",
+    addressPlaceholder:
+      "35 Bangabandhu Avenue, Shop # 78, Udayan Market (Opposite of GPO), Dhaka-1000",
+    googleMapsLink:
+      process.env.NEXT_PUBLIC_HIKON_MAPS_LINK?.trim() ||
+      "https://share.google/A5JDTuGkkKQQwN1QU",
     googleMapsEmbedUrl:
-      process.env.NEXT_PUBLIC_HIKON_MAPS_EMBED_URL?.trim() || "",
+      process.env.NEXT_PUBLIC_HIKON_MAPS_EMBED_URL?.trim() ||
+      "https://maps.google.com/maps?q=35%20Bangabandhu%20Avenue,%20Udayan%20Market,%20Dhaka-1000&t=&z=16&ie=UTF8&iwloc=&output=embed",
   },
   social: {
     facebookUrl: process.env.NEXT_PUBLIC_HIKON_FACEBOOK_URL?.trim() || "",

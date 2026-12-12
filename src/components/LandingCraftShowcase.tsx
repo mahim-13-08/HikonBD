@@ -103,17 +103,17 @@ export function LandingCraftShowcase() {
           })}
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 pt-1">
+        <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
           <Link
             href="/tvs"
-            className="inline-flex items-center gap-2 rounded-lg bg-[#E3182B] px-5 py-3 text-sm font-semibold text-white shadow-xs transition duration-200 hover:-translate-y-0.5 hover:bg-[#C61324]"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#E3182B] px-5 py-3 text-sm font-semibold text-white shadow-xs transition duration-200 hover:-translate-y-0.5 hover:bg-[#C61324] sm:w-auto"
           >
             View All TVs
             <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
             href={active.ctaHref}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-4 py-3 text-sm font-semibold text-[#202124] transition duration-200 hover:bg-[#F5F5F5]"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-4 py-3 text-sm font-semibold text-[#202124] transition duration-200 hover:bg-[#F5F5F5] sm:w-auto"
           >
             {active.ctaLabel}
           </Link>
@@ -157,7 +157,7 @@ export function LandingCraftShowcase() {
                 {active.title}
               </p>
             </div>
-            <span className="hidden rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs font-medium text-neutral-600 sm:inline-flex">
+            <span className="inline-flex shrink-0 rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs font-medium text-neutral-600">
               24&quot; · 32&quot; · 43&quot;
             </span>
           </div>

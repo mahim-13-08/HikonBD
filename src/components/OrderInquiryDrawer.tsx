@@ -26,7 +26,7 @@ export function OrderInquiryDrawer() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end"
+      className="fixed inset-0 z-50 flex items-end justify-end sm:items-stretch"
       role="dialog"
       aria-modal="true"
       aria-labelledby="order-drawer-title"
@@ -37,8 +37,8 @@ export function OrderInquiryDrawer() {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 flex h-full w-full max-w-lg flex-col bg-white shadow-2xl">
-        <div className="flex items-center justify-between border-b border-neutral-200 px-6 py-4">
+      <div className="relative z-10 flex h-[92dvh] w-full flex-col rounded-t-2xl bg-white shadow-2xl sm:h-full sm:max-w-lg sm:rounded-none">
+        <div className="flex items-center justify-between border-b border-neutral-200 px-5 py-4 sm:px-6">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-widest text-[#E3182B]">
               HIKON Direct Order
@@ -54,13 +54,16 @@ export function OrderInquiryDrawer() {
             type="button"
             onClick={closeInquiry}
             aria-label="Close order inquiry panel"
-            className="rounded-lg p-2 text-neutral-500 transition hover:bg-neutral-100 hover:text-[#202124]"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-neutral-500 transition hover:bg-neutral-100 hover:text-[#202124]"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div ref={scrollRef} className="flex-1 overflow-y-auto px-6 py-6">
+        <div
+          ref={scrollRef}
+          className="flex-1 overflow-y-auto px-5 py-5 pb-8 sm:px-6 sm:py-6"
+        >
           <OrderInquiryForm
             key={selectedProduct.slug}
             initialProduct={selectedProduct}

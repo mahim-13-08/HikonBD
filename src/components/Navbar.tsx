@@ -30,13 +30,21 @@ export function Navbar() {
   };
 
   useEffect(() => {
-    if (!searchOpen) return;
+    if (!searchOpen && !mobileOpen) return;
+    document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeSearch();
+      if (e.key === "Escape") {
+        setSearchOpen(false);
+        setSearchQuery("");
+        setMobileOpen(false);
+      }
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [searchOpen]);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [searchOpen, mobileOpen]);
 
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -123,7 +131,7 @@ export function Navbar() {
               }}
               aria-label="Search televisions"
               aria-expanded={searchOpen}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#202124] transition hover:bg-[#F5F5F5]"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[#202124] transition hover:bg-[#F5F5F5]"
             >
               <Search className="h-[18px] w-[18px]" strokeWidth={1.9} />
             </button>
@@ -136,7 +144,7 @@ export function Navbar() {
                 openInquiry();
               }}
               aria-label="Open order inquiry"
-              className="inline-flex h-10 items-center gap-2 rounded-full border border-neutral-200 bg-white px-3.5 text-sm font-medium text-[#202124] transition hover:border-[#E3182B]/40 hover:bg-[#F5F5F5]"
+              className="inline-flex h-11 items-center gap-2 rounded-full border border-neutral-200 bg-white px-3.5 text-sm font-medium text-[#202124] transition hover:border-[#E3182B]/40 hover:bg-[#F5F5F5]"
             >
               <ShoppingBag className="h-[17px] w-[17px] text-[#E3182B]" strokeWidth={1.9} />
               <span className="hidden sm:inline">Order Inquiry</span>
@@ -147,7 +155,7 @@ export function Navbar() {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#202124] transition hover:bg-[#F5F5F5] md:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[#202124] transition hover:bg-[#F5F5F5] md:hidden"
             >
               {mobileOpen ? (
                 <X className="h-5 w-5" />
@@ -160,7 +168,7 @@ export function Navbar() {
 
         {/* Mobile Menu */}
         {mobileOpen && (
-          <div className="border-t border-neutral-200 bg-white px-4 py-4 md:hidden">
+          <div className="border-t border-neutral-200 bg-white px-4 py-4 shadow-lg md:hidden">
             <nav aria-label="Mobile navigation" className="flex flex-col space-y-1">
               {NAV_LINKS.map((link) => {
                 const isActive =
@@ -172,7 +180,7 @@ export function Navbar() {
                     key={link.href}
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
-                    className={`flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-medium transition ${
+                    className={`flex min-h-[44px] items-center justify-between rounded-xl px-4 py-3 text-base font-medium transition ${
                       isActive
                         ? "bg-[#F5F5F5] text-[#E3182B]"
                         : "text-[#202124] hover:bg-[#F5F5F5]"
@@ -185,7 +193,7 @@ export function Navbar() {
               <Link
                 href="/order"
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-medium text-[#202124] hover:bg-[#F5F5F5]"
+                className="flex min-h-[44px] items-center justify-between rounded-xl px-4 py-3 text-base font-medium text-[#202124] hover:bg-[#F5F5F5]"
               >
                 <span>Order Now</span>
                 <ArrowRight className="h-4 w-4 text-neutral-400" />
@@ -198,7 +206,7 @@ export function Navbar() {
       {/* Search Overlay */}
       {searchOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-[#202124]/40 px-4 pt-20 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-[#202124]/40 px-3 pt-4 backdrop-blur-[2px] sm:px-4 sm:pt-20"
           onClick={closeSearch}
         >
           <div
@@ -219,7 +227,7 @@ export function Navbar() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder='Search HIKON TVs by size or type (e.g. 32", FL, Voice, Google)...'
-                className="w-full bg-transparent px-3.5 py-4 text-sm text-[#202124] placeholder:text-neutral-400 outline-none"
+                className="w-full bg-transparent px-3.5 py-4 text-base text-[#202124] placeholder:text-neutral-400 outline-none sm:text-sm"
               />
               <button
                 type="button"

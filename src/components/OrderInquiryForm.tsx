@@ -219,7 +219,7 @@ export function OrderInquiryForm({
           id={compact ? "drawer-tv-model" : "page-tv-model"}
           value={selectedSlug}
           onChange={(e) => setSelectedSlug(e.target.value)}
-          className="w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-sm font-medium text-[#202124] outline-none transition focus:border-[#E3182B] focus:ring-2 focus:ring-[#E3182B]/15"
+          className="w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-base font-medium text-[#202124] outline-none transition focus:border-[#E3182B] focus:ring-2 focus:ring-[#E3182B]/15 sm:text-sm"
         >
           {TV_PRODUCTS.map((product) => (
             <option key={product.id} value={product.slug}>
@@ -247,10 +247,10 @@ export function OrderInquiryForm({
                 type="button"
                 aria-label="Decrease quantity"
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                className="p-2 text-neutral-600 transition hover:text-[#202124] disabled:opacity-40"
+                className="inline-flex h-11 w-11 items-center justify-center text-neutral-600 transition hover:text-[#202124] disabled:opacity-40 sm:h-9 sm:w-9"
                 disabled={quantity <= 1}
               >
-                <Minus className="h-3.5 w-3.5" />
+                <Minus className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
               </button>
               <span className="min-w-9 text-center text-sm font-semibold tabular-nums text-[#202124]">
                 {quantity}
@@ -259,9 +259,9 @@ export function OrderInquiryForm({
                 type="button"
                 aria-label="Increase quantity"
                 onClick={() => setQuantity((q) => Math.min(20, q + 1))}
-                className="p-2 text-neutral-600 transition hover:text-[#202124]"
+                className="inline-flex h-11 w-11 items-center justify-center text-neutral-600 transition hover:text-[#202124] sm:h-9 sm:w-9"
               >
-                <Plus className="h-3.5 w-3.5" />
+                <Plus className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
               </button>
             </div>
           </div>
@@ -296,7 +296,7 @@ export function OrderInquiryForm({
                 setErrors((prev) => ({ ...prev, customerName: "" }));
             }}
             placeholder="e.g. Tanvir Ahmed"
-            className="w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-[#202124] placeholder:text-neutral-400 outline-none transition focus:border-[#E3182B] focus:ring-2 focus:ring-[#E3182B]/15"
+            className="w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-base text-[#202124] placeholder:text-neutral-400 outline-none transition focus:border-[#E3182B] focus:ring-2 focus:ring-[#E3182B]/15 sm:text-sm"
           />
           {errors.customerName && (
             <p className="mt-1 text-xs text-[#E3182B]">{errors.customerName}</p>
@@ -319,7 +319,7 @@ export function OrderInquiryForm({
               if (errors.phone) setErrors((prev) => ({ ...prev, phone: "" }));
             }}
             placeholder="01XXX-XXXXXX"
-            className="w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-[#202124] placeholder:text-neutral-400 outline-none transition focus:border-[#E3182B] focus:ring-2 focus:ring-[#E3182B]/15"
+            className="w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-base text-[#202124] placeholder:text-neutral-400 outline-none transition focus:border-[#E3182B] focus:ring-2 focus:ring-[#E3182B]/15 sm:text-sm"
           />
           {errors.phone && (
             <p className="mt-1 text-xs text-[#E3182B]">{errors.phone}</p>
@@ -344,7 +344,7 @@ export function OrderInquiryForm({
               setErrors((prev) => ({ ...prev, deliveryAddress: "" }));
           }}
           placeholder="House, Road, Area, City / District"
-          className="w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-[#202124] placeholder:text-neutral-400 outline-none transition focus:border-[#E3182B] focus:ring-2 focus:ring-[#E3182B]/15"
+          className="w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-base text-[#202124] placeholder:text-neutral-400 outline-none transition focus:border-[#E3182B] focus:ring-2 focus:ring-[#E3182B]/15 sm:text-sm"
         />
         {errors.deliveryAddress && (
           <p className="mt-1 text-xs text-[#E3182B]">
@@ -367,7 +367,7 @@ export function OrderInquiryForm({
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Preferred delivery time, wall-mount inquiry, or questions..."
-          className="w-full resize-none rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-[#202124] placeholder:text-neutral-400 outline-none transition focus:border-[#E3182B] focus:ring-2 focus:ring-[#E3182B]/15"
+          className="w-full resize-none rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-base text-[#202124] placeholder:text-neutral-400 outline-none transition focus:border-[#E3182B] focus:ring-2 focus:ring-[#E3182B]/15 sm:text-sm"
         />
       </div>
 

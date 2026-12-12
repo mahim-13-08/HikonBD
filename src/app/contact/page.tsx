@@ -1,6 +1,13 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
-import { Mail, MapPin, MessageCircle, Phone, Share2 } from "lucide-react";
+import {
+  ExternalLink,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  Share2,
+} from "lucide-react";
 import {
   buildGmailComposeUrl,
   buildWhatsAppUrl,
@@ -130,12 +137,20 @@ export default function ContactPage() {
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-neutral-600" />
                   <div>
                     <dt className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
-                      Business Address
+                      Shop Address
                     </dt>
-                    <dd className="mt-0.5 text-sm font-medium text-[#202124]">
-                      {siteConfig.contact.address ||
-                        siteConfig.contact.addressPlaceholder}
+                    <dd className="mt-0.5 text-sm font-medium leading-relaxed text-[#202124]">
+                      {siteConfig.contact.address}
                     </dd>
+                    <a
+                      href={siteConfig.contact.googleMapsLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#E3182B] hover:underline"
+                    >
+                      Open in Google Maps
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
                   </div>
                 </div>
 
@@ -155,30 +170,35 @@ export default function ContactPage() {
           </div>
         </div>
 
-        {/* Google Maps Integration Placeholder */}
-        <section className="mt-12 overflow-hidden rounded-2xl border border-neutral-200 bg-[#F5F5F5]">
-          {siteConfig.contact.googleMapsEmbedUrl ? (
-            <iframe
-              title="HIKON Business Location"
-              src={siteConfig.contact.googleMapsEmbedUrl}
-              className="h-80 w-full border-0"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          ) : (
-            <div className="flex h-64 flex-col items-center justify-center px-6 text-center">
-              <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#E3182B] shadow-2xs ring-1 ring-neutral-200">
-                <MapPin className="h-5 w-5" />
-              </div>
-              <h3 className="mt-3 text-sm font-semibold text-[#202124]">
-                Google Maps Location Placeholder
-              </h3>
-              <p className="mt-1 max-w-md text-xs leading-relaxed text-neutral-500">
-                Set <code className="rounded bg-white px-1.5 py-0.5">NEXT_PUBLIC_HIKON_MAPS_EMBED_URL</code> or update{" "}
-                <code className="rounded bg-white px-1.5 py-0.5">siteConfig.contact.googleMapsEmbedUrl</code> to display your interactive showroom map here.
+        {/* Google Maps Integration */}
+        <section className="mt-12 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-2xs">
+          <div className="flex flex-col justify-between gap-3 border-b border-neutral-200 bg-[#F5F5F5]/70 px-5 py-4 sm:flex-row sm:items-center sm:px-6">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#E3182B]">
+                Showroom Location
+              </p>
+              <p className="mt-0.5 text-sm font-semibold text-[#202124]">
+                {siteConfig.contact.address}
               </p>
             </div>
-          )}
+            <a
+              href={siteConfig.contact.googleMapsLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-2 rounded-lg bg-[#E3182B] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#C61324]"
+            >
+              Get Directions on Google Maps
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </div>
+
+          <iframe
+            title="HIKON Shop Location - Udayan Market, Dhaka-1000"
+            src={siteConfig.contact.googleMapsEmbedUrl}
+            className="h-80 w-full border-0 sm:h-96"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
         </section>
       </div>
     </div>

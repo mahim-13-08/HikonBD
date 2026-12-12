@@ -294,6 +294,28 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
           </div>
         )}
       </section>
+
+      {/* Sticky Mobile Bottom Order Bar */}
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-neutral-200 bg-white/95 px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(0,0,0,0.06)] backdrop-blur-md md:hidden">
+        <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="truncate text-xs font-medium text-neutral-500">
+              {product.name}
+            </p>
+            <p className="text-lg font-bold tracking-tight tabular-nums text-[#202124]">
+              {formatBDT(product.priceBdt)}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => openInquiry(product)}
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-lg bg-[#E3182B] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition active:scale-[0.99]"
+          >
+            <ShoppingBag className="h-4 w-4" />
+            Order Now
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

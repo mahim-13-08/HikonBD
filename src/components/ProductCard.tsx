@@ -84,7 +84,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
           <div className="mt-4 grid grid-cols-2 gap-2.5">
             <Link
               href={`/tvs/${product.slug}`}
-              className="inline-flex items-center justify-center gap-1 rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-[#202124] transition hover:border-neutral-400 hover:bg-[#F5F5F5]"
+              className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-[#202124] transition hover:border-neutral-400 hover:bg-[#F5F5F5]"
             >
               View Details
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -92,7 +92,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
             <button
               type="button"
               onClick={() => openInquiry(product)}
-              className="inline-flex items-center justify-center rounded-lg bg-[#E3182B] px-3.5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#C61324] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E3182B]"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#E3182B] px-3.5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#C61324] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E3182B]"
             >
               Order Now
             </button>

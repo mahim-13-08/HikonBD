@@ -39,7 +39,7 @@ function CatalogSearchInput({
         }}
         placeholder="Search by size or series..."
         aria-label="Search televisions"
-        className="w-full rounded-lg border border-neutral-300 bg-white py-2.5 pl-10 pr-4 text-sm text-[#202124] placeholder:text-neutral-400 outline-none transition focus:border-[#E3182B] focus:ring-2 focus:ring-[#E3182B]/15"
+        className="w-full rounded-lg border border-neutral-300 bg-white py-2.5 pl-10 pr-4 text-base text-[#202124] placeholder:text-neutral-400 outline-none transition focus:border-[#E3182B] focus:ring-2 focus:ring-[#E3182B]/15 sm:text-sm"
       />
     </div>
   );
@@ -153,7 +153,7 @@ export function CatalogBrowser() {
                 onChange={(e) =>
                   updateUrlParams({ sort: e.target.value as SortOption })
                 }
-                className="rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-sm font-medium text-[#202124] outline-none transition focus:border-[#E3182B]"
+                className="w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-base font-medium text-[#202124] outline-none transition focus:border-[#E3182B] sm:w-auto sm:text-sm"
               >
                 <option value="featured">Default Order</option>
                 <option value="price-asc">Price: Low to High</option>
@@ -165,14 +165,14 @@ export function CatalogBrowser() {
           {/* Filter Pills Row */}
           <div className="flex flex-col gap-4 border-t border-neutral-200/80 pt-4 lg:flex-row lg:items-center lg:justify-between">
             {/* Screen Size */}
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="mr-1 text-xs font-semibold uppercase tracking-wider text-neutral-500">
-                Screen Size:
+            <div className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 no-scrollbar sm:flex-wrap sm:overflow-visible sm:pb-0">
+              <span className="mr-1 shrink-0 text-xs font-semibold uppercase tracking-wider text-neutral-500">
+                Size:
               </span>
               <button
                 type="button"
                 onClick={() => updateUrlParams({ size: "all" })}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                className={`min-h-[38px] shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold transition ${
                   selectedSize === "all"
                     ? "bg-[#202124] text-white"
                     : "border border-neutral-300 bg-white text-[#202124] hover:border-neutral-400"
@@ -185,7 +185,7 @@ export function CatalogBrowser() {
                   key={size}
                   type="button"
                   onClick={() => updateUrlParams({ size })}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                  className={`min-h-[38px] shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold transition ${
                     selectedSize === size
                       ? "bg-[#E3182B] text-white"
                       : "border border-neutral-300 bg-white text-[#202124] hover:border-neutral-400"
@@ -197,14 +197,14 @@ export function CatalogBrowser() {
             </div>
 
             {/* TV Type */}
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="mr-1 text-xs font-semibold uppercase tracking-wider text-neutral-500">
-                TV Type:
+            <div className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 no-scrollbar sm:flex-wrap sm:overflow-visible sm:pb-0">
+              <span className="mr-1 shrink-0 text-xs font-semibold uppercase tracking-wider text-neutral-500">
+                Type:
               </span>
               <button
                 type="button"
                 onClick={() => updateUrlParams({ type: "all" })}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                className={`min-h-[38px] shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold transition ${
                   selectedType === "all"
                     ? "bg-[#202124] text-white"
                     : "border border-neutral-300 bg-white text-[#202124] hover:border-neutral-400"
@@ -217,7 +217,7 @@ export function CatalogBrowser() {
                   key={type}
                   type="button"
                   onClick={() => updateUrlParams({ type })}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                  className={`min-h-[38px] shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold transition ${
                     selectedType === type
                       ? "bg-[#E3182B] text-white"
                       : "border border-neutral-300 bg-white text-[#202124] hover:border-neutral-400"
