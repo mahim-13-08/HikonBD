@@ -8,7 +8,7 @@
 
 export type ScreenSize = '24"' | '32"' | '43"';
 
-export type TvType = "D/G" | "D/G Voice" | "FL" | "Google";
+export type TvType = "D/G" | "D/G Voice" | "FL" | "FL Voice" | "Google";
 
 export interface VerifiedSpecs {
   resolution?: string;
@@ -142,8 +142,8 @@ export const TV_PRODUCTS: TvProduct[] = [
     verifiedSpecs: {},
   },
   {
-    id: "hikon-32-led-smart-fl-28000",
-    slug: "32-led-smart-fl-28000",
+    id: "hikon-32-led-smart-fl",
+    slug: "32-led-smart-fl",
     name: '32" LED Smart FL',
     shortName: '32" LED Smart FL',
     screenSize: '32"',
@@ -161,22 +161,22 @@ export const TV_PRODUCTS: TvProduct[] = [
     verifiedSpecs: {},
   },
   {
-    id: "hikon-32-led-smart-fl-32000",
-    slug: "32-led-smart-fl-32000",
-    name: '32" LED Smart FL',
-    shortName: '32" LED Smart FL',
+    id: "hikon-32-led-smart-fl-voice",
+    slug: "32-led-smart-fl-voice",
+    name: '32" LED Smart FL Voice',
+    shortName: '32" LED Smart FL Voice',
     screenSize: '32"',
     screenInches: 32,
-    tvType: "FL",
+    tvType: "FL Voice",
     isFrameless: true,
-    hasVoiceControl: false,
+    hasVoiceControl: true,
     priceBdt: 32000,
     featured: false,
     availability: "Available for Order",
     shortDescription:
-      'A 32" HIKON LED Smart FL television edition featuring a sleek frameless profile for contemporary living spaces.',
-    highlights: ['32" Display', "Smart LED", "FL Series"],
-    images: FRAMELESS_IMAGES('32" LED Smart FL'),
+      'A 32" HIKON LED Smart FL Voice television combining a sleek frameless profile with voice-enabled smart control.',
+    highlights: ['32" Display', "FL Series", "Voice Control"],
+    images: FRAMELESS_IMAGES('32" LED Smart FL Voice'),
     verifiedSpecs: {},
   },
   {
@@ -218,8 +218,8 @@ export const TV_PRODUCTS: TvProduct[] = [
     verifiedSpecs: {},
   },
   {
-    id: "hikon-43-led-smart-fl-38000",
-    slug: "43-led-smart-fl-38000",
+    id: "hikon-43-led-smart-fl",
+    slug: "43-led-smart-fl",
     name: '43" LED Smart FL',
     shortName: '43" LED Smart FL',
     screenSize: '43"',
@@ -237,22 +237,22 @@ export const TV_PRODUCTS: TvProduct[] = [
     verifiedSpecs: {},
   },
   {
-    id: "hikon-43-led-smart-fl-40500",
-    slug: "43-led-smart-fl-40500",
-    name: '43" LED Smart FL',
-    shortName: '43" LED Smart FL',
+    id: "hikon-43-led-smart-fl-voice",
+    slug: "43-led-smart-fl-voice",
+    name: '43" LED Smart FL Voice',
+    shortName: '43" LED Smart FL Voice',
     screenSize: '43"',
     screenInches: 43,
-    tvType: "FL",
+    tvType: "FL Voice",
     isFrameless: true,
-    hasVoiceControl: false,
+    hasVoiceControl: true,
     priceBdt: 40500,
     featured: false,
     availability: "Available for Order",
     shortDescription:
-      'A 43" HIKON LED Smart FL television edition crafted with a minimalist frameless aesthetic for expansive home viewing.',
-    highlights: ['43" Display', "Smart LED", "FL Series"],
-    images: FRAMELESS_IMAGES('43" LED Smart FL'),
+      'A 43" HIKON LED Smart FL Voice television pairing a minimalist frameless aesthetic with voice-enabled smart control.',
+    highlights: ['43" Display', "FL Series", "Voice Control"],
+    images: FRAMELESS_IMAGES('43" LED Smart FL Voice'),
     verifiedSpecs: {},
   },
   {
@@ -278,7 +278,13 @@ export const TV_PRODUCTS: TvProduct[] = [
 
 export const SCREEN_SIZES: ScreenSize[] = ['24"', '32"', '43"'];
 
-export const TV_TYPES: TvType[] = ["D/G", "D/G Voice", "FL", "Google"];
+export const TV_TYPES: TvType[] = [
+  "D/G",
+  "D/G Voice",
+  "FL",
+  "FL Voice",
+  "Google",
+];
 
 export function getProductBySlug(slug: string): TvProduct | undefined {
   return TV_PRODUCTS.find((product) => product.slug === slug);

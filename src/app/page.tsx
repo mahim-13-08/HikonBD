@@ -51,14 +51,14 @@ const SIZE_CARDS = [
     size: '32"',
     title: "Versatile Living",
     description:
-      "Available in D/G, DG Voice, and FL models for bedrooms and living rooms.",
+      "Available in D/G, DG Voice, FL, and FL Voice models for bedrooms and living rooms.",
     href: "/tvs?size=32%22",
   },
   {
     size: '43"',
     title: "Living Room Centerpiece",
     description:
-      "Expansive framing for family rooms in D/G, D/G Voice, FL, and Google series.",
+      "Expansive framing for family rooms in D/G, D/G Voice, FL, FL Voice, and Google series.",
     href: "/tvs?size=43%22",
   },
 ];

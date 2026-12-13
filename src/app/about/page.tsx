@@ -22,7 +22,7 @@ const PILLARS = [
     icon: Layers,
     title: "D/G, FL & Google Options",
     description:
-      "Available across D/G, D/G Voice, FL (Frameless), and Google TV configurations to match different interior styles and viewing habits.",
+      "Available across D/G, D/G Voice, FL, FL Voice, and Google TV configurations to match different interior styles and viewing habits.",
   },
   {
     icon: Users,
